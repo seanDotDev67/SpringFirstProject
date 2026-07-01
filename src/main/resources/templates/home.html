@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body style="margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333;">
+
+<nav style="background: #243B55; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+    <h2 style="margin: 0; font-size: 20px;">Spring Security App</h2>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" style="padding: 10px 20px; background: #e74c3c; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">
+            Logout
+        </button>
+    </form>
+</nav>
+
+<div style="max-width: 800px; margin: 50px auto; padding: 0 20px;">
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+
+        <h1 style="margin-top: 0; color: #243B55;">Welcome back! 👋</h1>
+        <p style="color: #636e72; margin-bottom: 30px; border-bottom: 2px solid #f4f7f6; padding-bottom: 20px;">
+            You have successfully authenticated into your secure session.
+        </p>
+
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; border-left: 5px solid #243B55;">
+            <p style="margin: 5px 0;">
+                <strong>Username:</strong>
+                <span th:text="${#authentication != null ? #authentication.name : 'Guest'}" style="color: #243B55; font-family: monospace; font-size: 1.1em;">Username</span>
+            </p>
+            <p style="margin: 5px 0;">
+                <strong>Role:</strong>
+                <span th:text="${#authentication.authorities.?[authority.startsWith('ROLE_')]}" style="color: #243B55; font-family: monospace; font-size: 1.1em;">ROLE_USER</span>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
